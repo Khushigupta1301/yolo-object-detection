@@ -1,0 +1,81 @@
+{
+  "source": "PASCAL VOC 2007 trainval (official human-annotated subset, 17 overlapping classes)",
+  "created_at": "2026-12-29T12:11:20.444498+00:00",
+  "seed": 42,
+  "num_classes": 25,
+  "voc_overlapping_classes": 17,
+  "splits": {
+    "train": {
+      "images": 320,
+      "instances": 1072,
+      "classes_present": 17,
+      "class_counts": {
+        "Cow": 32,
+        "Person": 432,
+        "Bicycle": 26,
+        "Motorcycle": 27,
+        "Horse": 44,
+        "Bird": 42,
+        "Car": 102,
+        "Boat": 49,
+        "Sheep": 40,
+        "Dog": 30,
+        "Bus": 23,
+        "Chair": 66,
+        "Cat": 34,
+        "Bottle": 48,
+        "Couch": 26,
+        "Airplane": 25,
+        "Train": 26
+      }
+    },
+    "val": {
+      "images": 100,
+      "instances": 336,
+      "classes_present": 17,
+      "class_counts": {
+        "Cow": 7,
+        "Horse": 11,
+        "Person": 141,
+        "Bird": 15,
+        "Sheep": 15,
+        "Car": 35,
+        "Bus": 8,
+        "Bicycle": 10,
+        "Bottle": 14,
+        "Dog": 8,
+        "Motorcycle": 7,
+        "Airplane": 9,
+        "Chair": 21,
+        "Couch": 8,
+        "Boat": 8,
+        "Train": 9,
+        "Cat": 10
+      }
+    },
+    "test": {
+      "images": 80,
+      "instances": 254,
+      "classes_present": 17,
+      "class_counts": {
+        "Cow": 12,
+        "Boat": 11,
+        "Person": 93,
+        "Car": 21,
+        "Sheep": 20,
+        "Bicycle": 5,
+        "Bus": 5,
+        "Motorcycle": 6,
+        "Dog": 6,
+        "Couch": 7,
+        "Bottle": 7,
+        "Chair": 12,
+        "Airplane": 11,
+        "Horse": 8,
+        "Bird": 13,
+        "Train": 8,
+        "Cat": 9
+      }
+    }
+  }
+}

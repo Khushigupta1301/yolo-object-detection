@@ -1,0 +1,354 @@
+{
+  "evaluated_at": "2026-12-26T14:46:33.055550+00:00",
+  "weights_path": "models\\best.pt",
+  "split": "val",
+  "images_evaluated": 100,
+  "device_used": "cpu",
+  "overall": {
+    "precision": 0.76358,
+    "recall": 0.3719,
+    "map50": 0.44041,
+    "map50_95": 0.29764
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "name": "Person",
+      "precision": 0.5661,
+      "recall": 0.4606,
+      "map50": 0.4747,
+      "map50_95": 0.2658
+    },
+    {
+      "class_id": 1,
+      "name": "Bicycle",
+      "precision": 0.9331,
+      "recall": 0.1176,
+      "map50": 0.1315,
+      "map50_95": 0.0802
+    },
+    {
+      "class_id": 2,
+      "name": "Car",
+      "precision": 0.4183,
+      "recall": 0.2353,
+      "map50": 0.2407,
+      "map50_95": 0.1135
+    },
+    {
+      "class_id": 3,
+      "name": "Motorcycle",
+      "precision": 0.8569,
+      "recall": 0.4286,
+      "map50": 0.425,
+      "map50_95": 0.298
+    },
+    {
+      "class_id": 4,
+      "name": "Airplane",
+      "precision": 0.7928,
+      "recall": 0.7143,
+      "map50": 0.8776,
+      "map50_95": 0.5452
+    },
+    {
+      "class_id": 5,
+      "name": "Bus",
+      "precision": 0.8975,
+      "recall": 0.625,
+      "map50": 0.6855,
+      "map50_95": 0.5602
+    },
+    {
+      "class_id": 6,
+      "name": "Train",
+      "precision": 0.8556,
+      "recall": 0.8482,
+      "map50": 0.8827,
+      "map50_95": 0.5887
+    },
+    {
+      "class_id": 7,
+      "name": "Truck",
+      "precision": 0.6825,
+      "recall": 0.3462,
+      "map50": 0.398,
+      "map50_95": 0.2244
+    },
+    {
+      "class_id": 8,
+      "name": "Boat",
+      "precision": 1.0,
+      "recall": 0.1105,
+      "map50": 0.2592,
+      "map50_95": 0.1015
+    },
+    {
+      "class_id": 9,
+      "name": "Traffic Light",
+      "precision": 0.7974,
+      "recall": 0.1316,
+      "map50": 0.1758,
+      "map50_95": 0.071
+    },
+    {
+      "class_id": 10,
+      "name": "Stop Sign",
+      "precision": 0.8297,
+      "recall": 0.2857,
+      "map50": 0.355,
+      "map50_95": 0.313
+    },
+    {
+      "class_id": 11,
+      "name": "Bird",
+      "precision": 1.0,
+      "recall": 0.0479,
+      "map50": 0.0693,
+      "map50_95": 0.0403
+    },
+    {
+      "class_id": 12,
+      "name": "Cat",
+      "precision": 1.0,
+      "recall": 0.6632,
+      "map50": 0.7967,
+      "map50_95": 0.5902
+    },
+    {
+      "class_id": 13,
+      "name": "Dog",
+      "precision": 0.7403,
+      "recall": 0.6,
+      "map50": 0.7575,
+      "map50_95": 0.584
+    },
+    {
+      "class_id": 14,
+      "name": "Horse",
+      "precision": 0.5466,
+      "recall": 0.5556,
+      "map50": 0.5616,
+      "map50_95": 0.4757
+    },
+    {
+      "class_id": 15,
+      "name": "Sheep",
+      "precision": 0.7836,
+      "recall": 0.4677,
+      "map50": 0.609,
+      "map50_95": 0.3313
+    },
+    {
+      "class_id": 16,
+      "name": "Cow",
+      "precision": 0.7008,
+      "recall": 0.3871,
+      "map50": 0.3977,
+      "map50_95": 0.2783
+    },
+    {
+      "class_id": 17,
+      "name": "Bottle",
+      "precision": 0.313,
+      "recall": 0.1053,
+      "map50": 0.1667,
+      "map50_95": 0.1124
+    },
+    {
+      "class_id": 18,
+      "name": "Chair",
+      "precision": 0.614,
+      "recall": 0.2609,
+      "map50": 0.2769,
+      "map50_95": 0.1929
+    },
+    {
+      "class_id": 19,
+      "name": "Couch",
+      "precision": 0.7533,
+      "recall": 0.6364,
+      "map50": 0.7294,
+      "map50_95": 0.5281
+    },
+    {
+      "class_id": 20,
+      "name": "Laptop",
+      "precision": 0.9906,
+      "recall": 0.4167,
+      "map50": 0.4996,
+      "map50_95": 0.3915
+    },
+    {
+      "class_id": 21,
+      "name": "Cell Phone",
+      "precision": 0.7058,
+      "recall": 0.375,
+      "map50": 0.4544,
+      "map50_95": 0.3227
+    },
+    {
+      "class_id": 22,
+      "name": "Book",
+      "precision": 0.471,
+      "recall": 0.0238,
+      "map50": 0.1038,
+      "map50_95": 0.0501
+    },
+    {
+      "class_id": 23,
+      "name": "Umbrella",
+      "precision": 0.8404,
+      "recall": 0.4545,
+      "map50": 0.467,
+      "map50_95": 0.3001
+    },
+    {
+      "class_id": 24,
+      "name": "Backpack",
+      "precision": 1.0,
+      "recall": 0.0,
+      "map50": 0.2151,
+      "map50_95": 0.0819
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train/box_loss": 1.55515,
+      "train/cls_loss": 1.71045,
+      "train/dfl_loss": 1.2226,
+      "val/box_loss": 1.46445,
+      "val/cls_loss": 1.4799,
+      "val/dfl_loss": 1.10244,
+      "metrics/precision(B)": 0.70764,
+      "metrics/recall(B)": 0.37367,
+      "metrics/mAP50(B)": 0.43205,
+      "metrics/mAP50-95(B)": 0.29277
+    },
+    {
+      "epoch": 2,
+      "train/box_loss": 1.54022,
+      "train/cls_loss": 1.51818,
+      "train/dfl_loss": 1.20049,
+      "val/box_loss": 1.4437,
+      "val/cls_loss": 1.50035,
+      "val/dfl_loss": 1.10207,
+      "metrics/precision(B)": 0.6687,
+      "metrics/recall(B)": 0.3501,
+      "metrics/mAP50(B)": 0.41408,
+      "metrics/mAP50-95(B)": 0.2824
+    },
+    {
+      "epoch": 3,
+      "train/box_loss": 1.548,
+      "train/cls_loss": 1.51119,
+      "train/dfl_loss": 1.19337,
+      "val/box_loss": 1.48689,
+      "val/cls_loss": 1.41936,
+      "val/dfl_loss": 1.11927,
+      "metrics/precision(B)": 0.49462,
+      "metrics/recall(B)": 0.36741,
+      "metrics/mAP50(B)": 0.38532,
+      "metrics/mAP50-95(B)": 0.26091
+    },
+    {
+      "epoch": 4,
+      "train/box_loss": 1.52513,
+      "train/cls_loss": 1.50588,
+      "train/dfl_loss": 1.19902,
+      "val/box_loss": 1.51609,
+      "val/cls_loss": 1.37806,
+      "val/dfl_loss": 1.12933,
+      "metrics/precision(B)": 0.5976,
+      "metrics/recall(B)": 0.32976,
+      "metrics/mAP50(B)": 0.37363,
+      "metrics/mAP50-95(B)": 0.25284
+    },
+    {
+      "epoch": 5,
+      "train/box_loss": 1.48675,
+      "train/cls_loss": 1.4329,
+      "train/dfl_loss": 1.18183,
+      "val/box_loss": 1.5181,
+      "val/cls_loss": 1.36796,
+      "val/dfl_loss": 1.13601,
+      "metrics/precision(B)": 0.63074,
+      "metrics/recall(B)": 0.34934,
+      "metrics/mAP50(B)": 0.37417,
+      "metrics/mAP50-95(B)": 0.25339
+    },
+    {
+      "epoch": 6,
+      "train/box_loss": 1.44018,
+      "train/cls_loss": 1.3421,
+      "train/dfl_loss": 1.17496,
+      "val/box_loss": 1.52599,
+      "val/cls_loss": 1.3313,
+      "val/dfl_loss": 1.15335,
+      "metrics/precision(B)": 0.66148,
+      "metrics/recall(B)": 0.35536,
+      "metrics/mAP50(B)": 0.38449,
+      "metrics/mAP50-95(B)": 0.25981
+    },
+    {
+      "epoch": 7,
+      "train/box_loss": 1.43151,
+      "train/cls_loss": 1.35835,
+      "train/dfl_loss": 1.17044,
+      "val/box_loss": 1.54395,
+      "val/cls_loss": 1.35115,
+      "val/dfl_loss": 1.1599,
+      "metrics/precision(B)": 0.64795,
+      "metrics/recall(B)": 0.36102,
+      "metrics/mAP50(B)": 0.38149,
+      "metrics/mAP50-95(B)": 0.25543
+    },
+    {
+      "epoch": 8,
+      "train/box_loss": 1.4537,
+      "train/cls_loss": 1.3041,
+      "train/dfl_loss": 1.15747,
+      "val/box_loss": 1.54053,
+      "val/cls_loss": 1.36007,
+      "val/dfl_loss": 1.15552,
+      "metrics/precision(B)": 0.59815,
+      "metrics/recall(B)": 0.36015,
+      "metrics/mAP50(B)": 0.38171,
+      "metrics/mAP50-95(B)": 0.25513
+    },
+    {
+      "epoch": 9,
+      "train/box_loss": 1.40043,
+      "train/cls_loss": 1.24513,
+      "train/dfl_loss": 1.12965,
+      "val/box_loss": 1.52899,
+      "val/cls_loss": 1.34104,
+      "val/dfl_loss": 1.14565,
+      "metrics/precision(B)": 0.62585,
+      "metrics/recall(B)": 0.36664,
+      "metrics/mAP50(B)": 0.38636,
+      "metrics/mAP50-95(B)": 0.25613
+    },
+    {
+      "epoch": 10,
+      "train/box_loss": 1.38877,
+      "train/cls_loss": 1.27392,
+      "train/dfl_loss": 1.14196,
+      "val/box_loss": 1.52692,
+      "val/cls_loss": 1.32284,
+      "val/dfl_loss": 1.14406,
+      "metrics/precision(B)": 0.59876,
+      "metrics/recall(B)": 0.37321,
+      "metrics/mAP50(B)": 0.38567,
+      "metrics/mAP50-95(B)": 0.25652
+    }
+  ],
+  "artifacts": {
+    "loss_curves": "/api/eval/artifact/loss_curves.png",
+    "metrics_curves": "/api/eval/artifact/metrics_curves.png",
+    "per_class_map": "/api/eval/artifact/per_class_map.png",
+    "confusion_matrix": "/api/eval/artifact/confusion_matrix.png",
+    "pr_curve": "/api/eval/artifact/pr_curve.png"
+  }
+}

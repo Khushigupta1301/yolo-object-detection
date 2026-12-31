@@ -1,0 +1,67 @@
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Datasets & large files (keep folder READMEs)
+datasets/coco25/train/images/*
+datasets/coco25/train/labels/*
+datasets/coco25/val/images/*
+datasets/coco25/val/labels/*
+datasets/coco25/test/images/*
+datasets/coco25/test/labels/*
+datasets/coco25/**/*.cache
+datasets/voc2007/train/images/*
+datasets/voc2007/train/labels/*
+datasets/voc2007/val/images/*
+datasets/voc2007/val/labels/*
+datasets/voc2007/test/images/*
+datasets/voc2007/test/labels/*
+datasets/voc2007/**/*.cache
+datasets/combined/train/images/*
+datasets/combined/train/labels/*
+datasets/combined/val/images/*
+datasets/combined/val/labels/*
+datasets/combined/test/images/*
+datasets/combined/test/labels/*
+datasets/combined/**/*.cache
+datasets/difficult_conditions/*/images/*
+datasets/difficult_conditions/*/labels/*
+datasets/raw_coco/
+!datasets/**/README.md
+!datasets/**/.gitkeep
+!datasets/**/dataset_summary.json
+
+# Model weights & training runs
+# Keep the trained deployment checkpoints and ONNX exports tracked for deployment.
+models/*.pt
+!models/best.pt
+models/*.onnx
+!models/best.onnx
+runs/detect/
+runs/evaluation/ultralytics_val/
+runs/evaluation/*.yaml
+runs/conditions/
+*.pt
+!models/best.pt
+!models/registry/**/*.pt
+!models/registry/**/*.onnx
+
+# Backend runtime files
+backend/uploads/*
+backend/outputs/*
+backend/history.db*
+!backend/uploads/.gitkeep
+!backend/outputs/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment & IDE
+.env
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+# ==============================================================================
+# Multi-Class Object Detection Using YOLOv8/YOLO11
+# Python Dependencies (Windows PowerShell compatible)
+# ==============================================================================
+# NOTE: For NVIDIA GPU (CUDA) acceleration, install PyTorch from pytorch.org
+# FIRST (see README.md), then run: pip install -r requirements.txt
+
+# Deep Learning & Computer Vision
+ultralytics>=8.3.0
+git+https://github.com/ultralytics/CLIP.git
+torch>=2.2.0
+torchvision>=0.17.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+pillow>=10.2.0
+matplotlib>=3.8.0
+pandas>=2.2.0
+pyyaml>=6.0.1
+scipy>=1.12.0
+tqdm>=4.66.0
+
+# Backend API
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+aiofiles>=23.2.1
+
+# Optional: image/video utilities
+# imageio-ffmpeg is helpful if system ffmpeg is not installed for H.264 video output
+imageio-ffmpeg>=0.5.1

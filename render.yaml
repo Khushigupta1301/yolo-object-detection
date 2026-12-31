@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: yolo-object-detection
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/data
+      - key: USE_ONNX
+        value: "1"
+      - key: CORS_ORIGINS
+        value: "*"

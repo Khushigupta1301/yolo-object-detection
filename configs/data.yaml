@@ -1,0 +1,39 @@
+# ==============================================================================
+# Custom 25-Class COCO 2017 Dataset Configuration (YOLO Format)
+# ==============================================================================
+# Paths are relative to `path` below.
+# `path` is resolved relative to the project root when running ml/train.py.
+
+path: ./datasets/coco25
+train: train/images
+val: val/images
+test: test/images
+
+nc: 25
+
+names:
+  0: Person
+  1: Bicycle
+  2: Car
+  3: Motorcycle
+  4: Airplane
+  5: Bus
+  6: Train
+  7: Truck
+  8: Boat
+  9: Traffic Light
+  10: Stop Sign
+  11: Bird
+  12: Cat
+  13: Dog
+  14: Horse
+  15: Sheep
+  16: Cow
+  17: Bottle
+  18: Chair
+  19: Couch
+  20: Laptop
+  21: Cell Phone
+  22: Book
+  23: Umbrella
+  24: Backpack

@@ -1,0 +1,298 @@
+{
+  "count": 24,
+  "images": [
+    {
+      "filename": "01_car_person_traffic_light.jpg",
+      "source_image": "000000142585.jpg",
+      "title": "Car \u00b7 Person \u00b7 Traffic Light",
+      "ground_truth_counts": {
+        "Car": 4,
+        "Person": 2,
+        "Traffic Light": 2,
+        "Motorcycle": 1,
+        "Bus": 1,
+        "Truck": 1
+      },
+      "total_objects": 11,
+      "url": "/api/files/samples/01_car_person_traffic_light.jpg"
+    },
+    {
+      "filename": "02_book_bottle_cat.jpg",
+      "source_image": "000000278463.jpg",
+      "title": "Book \u00b7 Bottle \u00b7 Cat",
+      "ground_truth_counts": {
+        "Book": 8,
+        "Bottle": 2,
+        "Cat": 1,
+        "Cell Phone": 1,
+        "Laptop": 1
+      },
+      "total_objects": 13,
+      "url": "/api/files/samples/02_book_bottle_cat.jpg"
+    },
+    {
+      "filename": "03_bird_umbrella_backpack.jpg",
+      "source_image": "000000368900.jpg",
+      "title": "Bird \u00b7 Umbrella \u00b7 Backpack",
+      "ground_truth_counts": {
+        "Bird": 1,
+        "Umbrella": 1,
+        "Backpack": 1,
+        "Chair": 1
+      },
+      "total_objects": 4,
+      "url": "/api/files/samples/03_bird_umbrella_backpack.jpg"
+    },
+    {
+      "filename": "04_horse_person_sheep.jpg",
+      "source_image": "000000263966.jpg",
+      "title": "Horse \u00b7 Person \u00b7 Sheep",
+      "ground_truth_counts": {
+        "Horse": 1,
+        "Person": 1,
+        "Sheep": 1
+      },
+      "total_objects": 3,
+      "url": "/api/files/samples/04_horse_person_sheep.jpg"
+    },
+    {
+      "filename": "05_bicycle_airplane_bottle.jpg",
+      "source_image": "000000388258.jpg",
+      "title": "Bicycle \u00b7 Airplane \u00b7 Bottle",
+      "ground_truth_counts": {
+        "Bicycle": 1,
+        "Airplane": 1,
+        "Bottle": 1
+      },
+      "total_objects": 3,
+      "url": "/api/files/samples/05_bicycle_airplane_bottle.jpg"
+    },
+    {
+      "filename": "06_book_bottle_dog.jpg",
+      "source_image": "000000543581.jpg",
+      "title": "Book \u00b7 Bottle \u00b7 Dog",
+      "ground_truth_counts": {
+        "Book": 11,
+        "Bottle": 2,
+        "Dog": 1,
+        "Cat": 1,
+        "Couch": 1
+      },
+      "total_objects": 16,
+      "url": "/api/files/samples/06_book_bottle_dog.jpg"
+    },
+    {
+      "filename": "07_person_cow_boat.jpg",
+      "source_image": "000000389451.jpg",
+      "title": "Person \u00b7 Cow \u00b7 Boat",
+      "ground_truth_counts": {
+        "Person": 12,
+        "Cow": 4,
+        "Boat": 1
+      },
+      "total_objects": 17,
+      "url": "/api/files/samples/07_person_cow_boat.jpg"
+    },
+    {
+      "filename": "08_person_traffic_light_backpack.jpg",
+      "source_image": "000000253835.jpg",
+      "title": "Person \u00b7 Traffic Light \u00b7 Backpack",
+      "ground_truth_counts": {
+        "Person": 2,
+        "Traffic Light": 2,
+        "Backpack": 2,
+        "Train": 1,
+        "Bottle": 1
+      },
+      "total_objects": 8,
+      "url": "/api/files/samples/08_person_traffic_light_backpack.jpg"
+    },
+    {
+      "filename": "09_car_stop_sign_person.jpg",
+      "source_image": "000000192716.jpg",
+      "title": "Car \u00b7 Stop Sign \u00b7 Person",
+      "ground_truth_counts": {
+        "Car": 2,
+        "Stop Sign": 1,
+        "Person": 1
+      },
+      "total_objects": 4,
+      "url": "/api/files/samples/09_car_stop_sign_person.jpg"
+    },
+    {
+      "filename": "10_chair_couch_book.jpg",
+      "source_image": "000000029596.jpg",
+      "title": "Chair \u00b7 Couch \u00b7 Book",
+      "ground_truth_counts": {
+        "Chair": 2,
+        "Couch": 1,
+        "Book": 1
+      },
+      "total_objects": 4,
+      "url": "/api/files/samples/10_chair_couch_book.jpg"
+    },
+    {
+      "filename": "11_person_dog.jpg",
+      "source_image": "000000052891.jpg",
+      "title": "Person \u00b7 Dog",
+      "ground_truth_counts": {
+        "Person": 6,
+        "Dog": 1
+      },
+      "total_objects": 7,
+      "url": "/api/files/samples/11_person_dog.jpg"
+    },
+    {
+      "filename": "12_chair_person_horse.jpg",
+      "source_image": "000000060899.jpg",
+      "title": "Chair \u00b7 Person \u00b7 Horse",
+      "ground_truth_counts": {
+        "Chair": 5,
+        "Person": 1,
+        "Horse": 1,
+        "Book": 1
+      },
+      "total_objects": 8,
+      "url": "/api/files/samples/12_chair_person_horse.jpg"
+    },
+    {
+      "filename": "13_chair_dog_person.jpg",
+      "source_image": "000000064868.jpg",
+      "title": "Chair \u00b7 Dog \u00b7 Person",
+      "ground_truth_counts": {
+        "Chair": 2,
+        "Dog": 1,
+        "Person": 1,
+        "Bottle": 1
+      },
+      "total_objects": 5,
+      "url": "/api/files/samples/13_chair_dog_person.jpg"
+    },
+    {
+      "filename": "14_cell_phone_person.jpg",
+      "source_image": "000000071938.jpg",
+      "title": "Cell Phone \u00b7 Person",
+      "ground_truth_counts": {
+        "Cell Phone": 1,
+        "Person": 1
+      },
+      "total_objects": 2,
+      "url": "/api/files/samples/14_cell_phone_person.jpg"
+    },
+    {
+      "filename": "15_person_car_bus.jpg",
+      "source_image": "000000086220.jpg",
+      "title": "Person \u00b7 Car \u00b7 Bus",
+      "ground_truth_counts": {
+        "Person": 2,
+        "Car": 2,
+        "Bus": 1,
+        "Train": 1
+      },
+      "total_objects": 6,
+      "url": "/api/files/samples/15_person_car_bus.jpg"
+    },
+    {
+      "filename": "16_person_chair.jpg",
+      "source_image": "000000109118.jpg",
+      "title": "Person \u00b7 Chair",
+      "ground_truth_counts": {
+        "Person": 3,
+        "Chair": 1
+      },
+      "total_objects": 4,
+      "url": "/api/files/samples/16_person_chair.jpg"
+    },
+    {
+      "filename": "17_car_motorcycle_airplane.jpg",
+      "source_image": "000000114770.jpg",
+      "title": "Car \u00b7 Motorcycle \u00b7 Airplane",
+      "ground_truth_counts": {
+        "Car": 1,
+        "Motorcycle": 1,
+        "Airplane": 1
+      },
+      "total_objects": 3,
+      "url": "/api/files/samples/17_car_motorcycle_airplane.jpg"
+    },
+    {
+      "filename": "18_cell_phone_person.jpg",
+      "source_image": "000000117197.jpg",
+      "title": "Cell Phone \u00b7 Person",
+      "ground_truth_counts": {
+        "Cell Phone": 1,
+        "Person": 1
+      },
+      "total_objects": 2,
+      "url": "/api/files/samples/18_cell_phone_person.jpg"
+    },
+    {
+      "filename": "19_person_boat.jpg",
+      "source_image": "000000144932.jpg",
+      "title": "Person \u00b7 Boat",
+      "ground_truth_counts": {
+        "Person": 2,
+        "Boat": 1
+      },
+      "total_objects": 3,
+      "url": "/api/files/samples/19_person_boat.jpg"
+    },
+    {
+      "filename": "20_person_boat_umbrella.jpg",
+      "source_image": "000000181421.jpg",
+      "title": "Person \u00b7 Boat \u00b7 Umbrella",
+      "ground_truth_counts": {
+        "Person": 3,
+        "Boat": 1,
+        "Umbrella": 1
+      },
+      "total_objects": 5,
+      "url": "/api/files/samples/20_person_boat_umbrella.jpg"
+    },
+    {
+      "filename": "21_horse_person.jpg",
+      "source_image": "000000206838.jpg",
+      "title": "Horse \u00b7 Person",
+      "ground_truth_counts": {
+        "Horse": 2,
+        "Person": 2
+      },
+      "total_objects": 4,
+      "url": "/api/files/samples/21_horse_person.jpg"
+    },
+    {
+      "filename": "22_umbrella_person_backpack.jpg",
+      "source_image": "000000230993.jpg",
+      "title": "Umbrella \u00b7 Person \u00b7 Backpack",
+      "ground_truth_counts": {
+        "Umbrella": 2,
+        "Person": 2,
+        "Backpack": 1
+      },
+      "total_objects": 5,
+      "url": "/api/files/samples/22_umbrella_person_backpack.jpg"
+    },
+    {
+      "filename": "23_sheep_cow.jpg",
+      "source_image": "000000233567.jpg",
+      "title": "Sheep \u00b7 Cow",
+      "ground_truth_counts": {
+        "Sheep": 6,
+        "Cow": 1
+      },
+      "total_objects": 7,
+      "url": "/api/files/samples/23_sheep_cow.jpg"
+    },
+    {
+      "filename": "24_car_person.jpg",
+      "source_image": "000000261982.jpg",
+      "title": "Car \u00b7 Person",
+      "ground_truth_counts": {
+        "Car": 3,
+        "Person": 1
+      },
+      "total_objects": 4,
+      "url": "/api/files/samples/24_car_person.jpg"
+    }
+  ]
+}

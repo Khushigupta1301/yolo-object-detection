@@ -1,0 +1,279 @@
+{
+  "evaluated_at": "2026-12-30T11:28:42.193777+00:00",
+  "weights_path": "C:\\Users\\Lenovo\\Desktop\\drdo project\\yolo-object-detection\\models\\registry\\ssd_mobilenet_coco25\\best.pt",
+  "split": "val",
+  "images_evaluated": 100,
+  "device_used": "cpu",
+  "overall": {
+    "precision": 0.7294,
+    "recall": 0.36044,
+    "map50": 0.36821,
+    "map50_95": 0.2542
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "name": "Person",
+      "precision": 0.5195,
+      "recall": 0.3499,
+      "map50": 0.3514,
+      "map50_95": 0.1899
+    },
+    {
+      "class_id": 1,
+      "name": "Bicycle",
+      "precision": 1.0,
+      "recall": 0.1765,
+      "map50": 0.1829,
+      "map50_95": 0.1209
+    },
+    {
+      "class_id": 2,
+      "name": "Car",
+      "precision": 0.3611,
+      "recall": 0.1529,
+      "map50": 0.117,
+      "map50_95": 0.0463
+    },
+    {
+      "class_id": 3,
+      "name": "Motorcycle",
+      "precision": 1.0,
+      "recall": 0.4286,
+      "map50": 0.4356,
+      "map50_95": 0.2914
+    },
+    {
+      "class_id": 4,
+      "name": "Airplane",
+      "precision": 1.0,
+      "recall": 0.7143,
+      "map50": 0.7284,
+      "map50_95": 0.4936
+    },
+    {
+      "class_id": 5,
+      "name": "Bus",
+      "precision": 0.75,
+      "recall": 0.375,
+      "map50": 0.4064,
+      "map50_95": 0.3355
+    },
+    {
+      "class_id": 6,
+      "name": "Train",
+      "precision": 1.0,
+      "recall": 0.8571,
+      "map50": 0.8716,
+      "map50_95": 0.6339
+    },
+    {
+      "class_id": 7,
+      "name": "Truck",
+      "precision": 0.3333,
+      "recall": 0.1923,
+      "map50": 0.1488,
+      "map50_95": 0.0786
+    },
+    {
+      "class_id": 8,
+      "name": "Boat",
+      "precision": 0.1552,
+      "recall": 0.1579,
+      "map50": 0.068,
+      "map50_95": 0.0142
+    },
+    {
+      "class_id": 9,
+      "name": "Traffic Light",
+      "precision": 1.0,
+      "recall": 0.0667,
+      "map50": 0.0758,
+      "map50_95": 0.0467
+    },
+    {
+      "class_id": 10,
+      "name": "Stop Sign",
+      "precision": 1.0,
+      "recall": 0.2857,
+      "map50": 0.5236,
+      "map50_95": 0.4712
+    },
+    {
+      "class_id": 11,
+      "name": "Bird",
+      "precision": 1.0,
+      "recall": 0.0769,
+      "map50": 0.0827,
+      "map50_95": 0.0275
+    },
+    {
+      "class_id": 12,
+      "name": "Cat",
+      "precision": 1.0,
+      "recall": 0.8571,
+      "map50": 0.9304,
+      "map50_95": 0.5831
+    },
+    {
+      "class_id": 13,
+      "name": "Dog",
+      "precision": 0.75,
+      "recall": 0.6,
+      "map50": 0.5717,
+      "map50_95": 0.507
+    },
+    {
+      "class_id": 14,
+      "name": "Horse",
+      "precision": 0.8333,
+      "recall": 0.5556,
+      "map50": 0.5099,
+      "map50_95": 0.451
+    },
+    {
+      "class_id": 15,
+      "name": "Sheep",
+      "precision": 0.6364,
+      "recall": 0.2258,
+      "map50": 0.2505,
+      "map50_95": 0.0942
+    },
+    {
+      "class_id": 16,
+      "name": "Cow",
+      "precision": 0.7857,
+      "recall": 0.3548,
+      "map50": 0.3531,
+      "map50_95": 0.2363
+    },
+    {
+      "class_id": 17,
+      "name": "Bottle",
+      "precision": 1.0,
+      "recall": 0.1579,
+      "map50": 0.1642,
+      "map50_95": 0.1005
+    },
+    {
+      "class_id": 18,
+      "name": "Chair",
+      "precision": 0.5238,
+      "recall": 0.3188,
+      "map50": 0.2826,
+      "map50_95": 0.1557
+    },
+    {
+      "class_id": 19,
+      "name": "Couch",
+      "precision": 0.7,
+      "recall": 0.6364,
+      "map50": 0.6332,
+      "map50_95": 0.5031
+    },
+    {
+      "class_id": 20,
+      "name": "Laptop",
+      "precision": 0.8571,
+      "recall": 0.5,
+      "map50": 0.6408,
+      "map50_95": 0.4399
+    },
+    {
+      "class_id": 21,
+      "name": "Cell Phone",
+      "precision": 0.4,
+      "recall": 0.25,
+      "map50": 0.1997,
+      "map50_95": 0.1274
+    },
+    {
+      "class_id": 22,
+      "name": "Book",
+      "precision": 0.2963,
+      "recall": 0.1905,
+      "map50": 0.1165,
+      "map50_95": 0.0345
+    },
+    {
+      "class_id": 23,
+      "name": "Umbrella",
+      "precision": 0.8889,
+      "recall": 0.3636,
+      "map50": 0.4078,
+      "map50_95": 0.2888
+    },
+    {
+      "class_id": 24,
+      "name": "Backpack",
+      "precision": 0.4444,
+      "recall": 0.1667,
+      "map50": 0.1527,
+      "map50_95": 0.0839
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train/cls_loss": 2.61576,
+      "train/box_loss": 1.44953,
+      "val/cls_loss": 2.52975,
+      "val/box_loss": 1.53312,
+      "metrics/precision(B)": 0.68551,
+      "metrics/recall(B)": 0.37624,
+      "metrics/mAP50(B)": 0.36648,
+      "metrics/mAP50-95(B)": 0.25206
+    },
+    {
+      "epoch": 2,
+      "train/cls_loss": 2.21589,
+      "train/box_loss": 1.29752,
+      "val/cls_loss": 2.51014,
+      "val/box_loss": 1.52084,
+      "metrics/precision(B)": 0.7294,
+      "metrics/recall(B)": 0.36044,
+      "metrics/mAP50(B)": 0.36821,
+      "metrics/mAP50-95(B)": 0.2542
+    },
+    {
+      "epoch": 3,
+      "train/cls_loss": 2.01255,
+      "train/box_loss": 1.17706,
+      "val/cls_loss": 2.52901,
+      "val/box_loss": 1.52328,
+      "metrics/precision(B)": 0.70351,
+      "metrics/recall(B)": 0.38523,
+      "metrics/mAP50(B)": 0.36806,
+      "metrics/mAP50-95(B)": 0.25264
+    },
+    {
+      "epoch": 4,
+      "train/cls_loss": 1.90567,
+      "train/box_loss": 1.09198,
+      "val/cls_loss": 2.53829,
+      "val/box_loss": 1.5255,
+      "metrics/precision(B)": 0.72108,
+      "metrics/recall(B)": 0.38099,
+      "metrics/mAP50(B)": 0.36816,
+      "metrics/mAP50-95(B)": 0.25476
+    },
+    {
+      "epoch": 5,
+      "train/cls_loss": 1.84551,
+      "train/box_loss": 1.06629,
+      "val/cls_loss": 2.5394,
+      "val/box_loss": 1.52603,
+      "metrics/precision(B)": 0.70232,
+      "metrics/recall(B)": 0.38762,
+      "metrics/mAP50(B)": 0.36774,
+      "metrics/mAP50-95(B)": 0.25472
+    }
+  ],
+  "artifacts": {
+    "loss_curves": "/api/models/artifact/ssd_mobilenet_coco25/loss_curves.png",
+    "metrics_curves": "/api/models/artifact/ssd_mobilenet_coco25/metrics_curves.png",
+    "per_class_map": "/api/models/artifact/ssd_mobilenet_coco25/per_class_map.png",
+    "confusion_matrix": "/api/models/artifact/ssd_mobilenet_coco25/confusion_matrix.png",
+    "pr_curve": "/api/models/artifact/ssd_mobilenet_coco25/pr_curve.png"
+  }
+}
