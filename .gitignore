@@ -40,6 +40,7 @@ models/*.pt
 !models/best.pt
 models/*.onnx
 !models/best.onnx
+!models/yolo11n_coco_640.onnx
 runs/detect/
 runs/evaluation/ultralytics_val/
 runs/evaluation/*.yaml

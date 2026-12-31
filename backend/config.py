@@ -16,6 +16,7 @@ MODELS_DIR = PROJECT_ROOT / "models"
 MODELS_REGISTRY_DIR = MODELS_DIR / "registry"
 BEST_WEIGHTS = MODELS_DIR / "best.pt"
 BEST_ONNX = MODELS_DIR / "best.onnx"
+PRETRAINED_ONNX = MODELS_DIR / "yolo11n_coco_640.onnx"
 MODEL_METADATA_PATH = MODELS_DIR / "model_metadata.json"
 
 RUNS_DIR = PROJECT_ROOT / "runs"

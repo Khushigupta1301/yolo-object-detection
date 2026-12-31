@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, Square, AlertCircle, Save, CheckCircle2 } from 'lucide-react';
+import { Camera, Square, AlertCircle, Save, CheckCircle2, FlipHorizontal, Sparkles, RefreshCw } from 'lucide-react';
 import { api } from '../api.js';
 
-export default function WebcamDetectPage({ modelStatus, onModelReady }) {
+export default function WebcamDetectPage({ modelStatus, onModelReady, onLoadPreview, onReloadCustom, busy }) {
   const videoRef = useRef(null);
   const overlayRef = useRef(null);
   const captureRef = useRef(document.createElement('canvas'));
@@ -11,10 +11,14 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
   const inFlightRef = useRef(false);
   const timerRef = useRef(null);
   const confRef = useRef(0.35);
+  const mirrorRef = useRef(true);
+  const lastFrameRef = useRef(null);
+  const consecutiveErrRef = useRef(0);
   const notifiedReadyRef = useRef(false);
 
   const [running, setRunning] = useState(false);
   const [conf, setConf] = useState(0.35);
+  const [mirrored, setMirrored] = useState(true);
   const [error, setError] = useState('');
   const [fps, setFps] = useState(0);
   const [latency, setLatency] = useState(0);
@@ -26,6 +30,25 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
   useEffect(() => {
     confRef.current = conf;
   }, [conf]);
+
+  useEffect(() => {
+    mirrorRef.current = mirrored;
+    if (lastFrameRef.current) {
+      drawBoxes(
+        lastFrameRef.current.detections,
+        lastFrameRef.current.frameW,
+        lastFrameRef.current.frameH
+      );
+    }
+  }, [mirrored]);
+
+  const clearOverlay = () => {
+    const canvas = overlayRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    lastFrameRef.current = null;
+  };
 
   const stopWebcam = () => {
     runningRef.current = false;
@@ -41,56 +64,77 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
-    const ctx = overlayRef.current?.getContext('2d');
-    if (ctx && overlayRef.current) {
-      ctx.clearRect(0, 0, overlayRef.current.width, overlayRef.current.height);
-    }
+    clearOverlay();
     setFps(0);
     setTotalObjects(0);
     setCounts({});
+    consecutiveErrRef.current = 0;
   };
-
-  useEffect(() => () => stopWebcam(), []);
 
   const drawBoxes = (detections, frameW, frameH) => {
     const canvas = overlayRef.current;
     const video = videoRef.current;
-    if (!canvas || !video) return;
+    if (!canvas || !video || !frameW || !frameH) return;
 
-    const displayW = video.clientWidth;
-    const displayH = video.clientHeight;
-    canvas.width = displayW;
-    canvas.height = displayH;
+    const rect = video.getBoundingClientRect();
+    const displayW = Math.max(1, Math.round(rect.width || video.clientWidth));
+    const displayH = Math.max(1, Math.round(rect.height || video.clientHeight));
+    if (canvas.width !== displayW || canvas.height !== displayH) {
+      canvas.width = displayW;
+      canvas.height = displayH;
+    }
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, displayW, displayH);
 
-    // Compute object-fit: contain letterboxing offsets
+    // Exact object-fit: contain letterboxing offsets
     const scale = Math.min(displayW / frameW, displayH / frameH);
     const drawW = frameW * scale;
     const drawH = frameH * scale;
     const offsetX = (displayW - drawW) / 2;
     const offsetY = (displayH - drawH) / 2;
+    const flip = mirrorRef.current;
 
     detections.forEach((d) => {
-      const x1 = offsetX + d.bbox.x1 * scale;
+      const boxW = (d.bbox.x2 - d.bbox.x1) * scale;
+      const boxH = (d.bbox.y2 - d.bbox.y1) * scale;
+      const rawX1 = offsetX + d.bbox.x1 * scale;
+      const rawX2 = offsetX + d.bbox.x2 * scale;
+      const x1 = flip ? displayW - rawX2 : rawX1;
       const y1 = offsetY + d.bbox.y1 * scale;
-      const w = (d.bbox.x2 - d.bbox.x1) * scale;
-      const h = (d.bbox.y2 - d.bbox.y1) * scale;
 
       ctx.strokeStyle = d.color;
       ctx.lineWidth = 2.5;
-      ctx.strokeRect(x1, y1, w, h);
+      ctx.strokeRect(x1, y1, boxW, boxH);
 
       const label = `${d.class_name} ${Math.round(d.confidence * 100)}%`;
       ctx.font = '600 13px Inter, sans-serif';
       const tw = ctx.measureText(label).width;
+      const labelW = tw + 10;
+      const labelX = Math.max(0, Math.min(displayW - labelW, x1));
       const ly = Math.max(20, y1);
       ctx.fillStyle = d.color;
-      ctx.fillRect(x1, ly - 20, tw + 10, 20);
+      ctx.fillRect(labelX, ly - 20, labelW, 20);
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(label, x1 + 5, ly - 5);
+      ctx.fillText(label, labelX + 5, ly - 5);
     });
   };
+
+  useEffect(() => {
+    const onResize = () => {
+      if (lastFrameRef.current && runningRef.current) {
+        drawBoxes(
+          lastFrameRef.current.detections,
+          lastFrameRef.current.frameW,
+          lastFrameRef.current.frameH
+        );
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      stopWebcam();
+    };
+  }, []);
 
   const processLoop = (allowPreview) => {
     if (!runningRef.current) return;
@@ -120,6 +164,13 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
         try {
           const data = await api.detectFrame(blob, confRef.current, allowPreview);
           if (runningRef.current) {
+            consecutiveErrRef.current = 0;
+            if (error) setError('');
+            lastFrameRef.current = {
+              detections: data.detections,
+              frameW: data.frame_width,
+              frameH: data.frame_height,
+            };
             drawBoxes(data.detections, data.frame_width, data.frame_height);
             setCounts(data.class_counts);
             setTotalObjects(data.total_objects);
@@ -132,17 +183,24 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
             }
           }
         } catch (err) {
-          setError(err.message);
-          stopWebcam();
+          if (err.status === 409) {
+            setError(err.message);
+            stopWebcam();
+            return;
+          }
+          consecutiveErrRef.current += 1;
+          if (consecutiveErrRef.current >= 3) {
+            setError(`Frame detection issue: ${err.message} (retrying...)`);
+          }
         } finally {
           inFlightRef.current = false;
           if (runningRef.current) {
-            timerRef.current = setTimeout(() => processLoop(false), 30);
+            timerRef.current = setTimeout(() => processLoop(false), 40);
           }
         }
       },
       'image/jpeg',
-      0.78
+      0.85
     );
   };
 
@@ -179,13 +237,14 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
         }
       },
       'image/jpeg',
-      0.9
+      0.92
     );
   };
 
   const startWebcam = async (allowPreview = false) => {
     setError('');
     setSavedNotice('');
+    consecutiveErrRef.current = 0;
     notifiedReadyRef.current = false;
     if (!navigator.mediaDevices?.getUserMedia) {
       setError('Your browser does not support webcam capture (getUserMedia).');
@@ -207,6 +266,9 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
     }
   };
 
+  const isPreview = modelStatus?.model_mode === 'pretrained_preview';
+  const isCustom = modelStatus?.model_mode === 'custom_trained';
+
   return (
     <>
       <div className="card">
@@ -216,8 +278,9 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
               <Camera size={18} color="#7c3aed" /> Live Webcam Object Detection
             </h2>
             <p className="card-desc" style={{ marginTop: 4 }}>
-              Captures frames in your browser and sends them to the FastAPI YOLO backend for live
-              bounding-box overlay.
+              Captures frames in your browser and overlays real-time bounding boxes. For best
+              everyday accuracy (Person, Cell Phone, Bottle, Book, Laptop, Chair), use{' '}
+              <strong>High-Accuracy 640px Mode</strong>.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -228,7 +291,7 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
                 </button>
                 {modelStatus?.model_mode === 'not_trained' && (
                   <button className="btn btn-amber" onClick={() => startWebcam(true)}>
-                    Start in Preview Mode
+                    Start in High-Accuracy Mode
                   </button>
                 )}
               </>
@@ -241,6 +304,37 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
                   <Square size={16} /> Stop Webcam
                 </button>
               </>
+            )}
+          </div>
+        </div>
+
+        <div className="alert alert-info" style={{ marginBottom: 14, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <div style={{ fontSize: 12.5 }}>
+            <strong>Active Webcam Model:</strong>{' '}
+            {isPreview
+              ? 'YOLO11n Pretrained 640px (25-class filter — best live accuracy)'
+              : isCustom
+                ? `${modelStatus?.model_name} (320px custom fine-tuned)`
+                : modelStatus?.model_name || 'Not loaded'}
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {!isPreview && onLoadPreview && (
+              <button
+                className="btn btn-primary btn-sm"
+                disabled={busy}
+                onClick={() => onLoadPreview('yolo11n.pt')}
+              >
+                <Sparkles size={13} /> Use High-Accuracy 640px
+              </button>
+            )}
+            {isPreview && onReloadCustom && (
+              <button
+                className="btn btn-outline btn-sm"
+                disabled={busy}
+                onClick={onReloadCustom}
+              >
+                <RefreshCw size={13} /> Use Custom Model
+              </button>
             )}
           </div>
         </div>
@@ -259,7 +353,15 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
             />
             <span className="badge badge-blue">{Math.round(conf * 100)}%</span>
           </div>
-          <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`btn btn-sm ${mirrored ? 'btn-primary' : 'btn-outline'}`}
+              onClick={() => setMirrored((m) => !m)}
+              title="Mirror webcam view while keeping text labels readable"
+            >
+              <FlipHorizontal size={14} /> Mirror {mirrored ? 'On' : 'Off'}
+            </button>
             <span className="badge badge-slate">FPS: {fps.toFixed(1)}</span>
             <span className="badge badge-slate">Inference: {latency.toFixed(0)} ms</span>
             <span className="badge badge-green">Objects: {totalObjects}</span>
@@ -281,7 +383,13 @@ export default function WebcamDetectPage({ modelStatus, onModelReady }) {
         )}
 
         <div className="webcam-stage">
-          <video ref={videoRef} className="webcam-video" muted playsInline />
+          <video
+            ref={videoRef}
+            className="webcam-video"
+            style={{ transform: mirrored ? 'scaleX(-1)' : 'none' }}
+            muted
+            playsInline
+          />
           <canvas ref={overlayRef} className="webcam-canvas" />
           {!running && (
             <div style={{ color: '#94a3b8', textAlign: 'center', zIndex: 1, padding: 20 }}>

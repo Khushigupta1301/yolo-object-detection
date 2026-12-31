@@ -271,6 +271,14 @@ def load_preview_model(req: LoadPreviewRequest):
 
 @app.post("/api/model/load-world")
 def load_world_model(req: LoadWorldRequest):
+    if detector._is_onnx_env():
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "YOLO-World requires PyTorch/CLIP and is disabled on the free 512 MB ONNX deployment. "
+                "Use 'High-Accuracy 640px' or any of the 5 custom ONNX models instead."
+            ),
+        )
     try:
         status = detector.load_yolo_world(req.checkpoint, req.classes)
         return {

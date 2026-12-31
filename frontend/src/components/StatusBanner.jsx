@@ -41,8 +41,13 @@ export default function StatusBanner({
           </div>
         </div>
         <div className="status-banner-actions">
-          <button className="btn btn-outline btn-sm" onClick={onLoadWorld} disabled={busy}>
-            <Sparkles size={14} /> Switch to YOLO-World
+          {!modelStatus.onnx_only && (
+            <button className="btn btn-outline btn-sm" onClick={onLoadWorld} disabled={busy}>
+              <Sparkles size={14} /> Switch to YOLO-World
+            </button>
+          )}
+          <button className="btn btn-outline btn-sm" onClick={onLoadPreview} disabled={busy}>
+            <PlayCircle size={14} /> High-Accuracy 640px
           </button>
           <button className="btn btn-outline btn-sm" onClick={onReloadCustom} disabled={busy}>
             <RefreshCw size={14} /> Reload
@@ -110,18 +115,24 @@ export default function StatusBanner({
         <div className="status-banner-left">
           <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 1 }} />
           <div>
-            <strong>Preview Mode Active (Not Your Custom-Trained Model):</strong> Using official
-            pretrained <code>{modelStatus.active_weights}</code> filtered to your 25 classes. Need{' '}
-            <em>Helicopter</em>, <em>Aircraft</em>, or <em>Pen</em>? Switch to{' '}
-            <strong>YOLO-World</strong>.
+            <strong>High-Accuracy 640px Mode Active (Pretrained COCO):</strong> Using official{' '}
+            <code>{modelStatus.active_weights}</code> filtered strictly to your 25 project classes.
+            {!modelStatus.onnx_only && (
+              <>
+                {' '}Need <em>Helicopter</em>, <em>Aircraft</em>, or <em>Pen</em>? Switch to{' '}
+                <strong>YOLO-World</strong>.
+              </>
+            )}
           </div>
         </div>
         <div className="status-banner-actions">
-          <button className="btn btn-primary btn-sm" onClick={onLoadWorld} disabled={busy}>
-            <Sparkles size={14} /> {busy ? 'Loading...' : 'Load YOLO-World'}
-          </button>
+          {!modelStatus.onnx_only && (
+            <button className="btn btn-primary btn-sm" onClick={onLoadWorld} disabled={busy}>
+              <Sparkles size={14} /> {busy ? 'Loading...' : 'Load YOLO-World'}
+            </button>
+          )}
           <button className="btn btn-outline btn-sm" onClick={onReloadCustom} disabled={busy}>
-            <RefreshCw size={14} /> Check for best.pt
+            <RefreshCw size={14} /> Use Custom Model
           </button>
         </div>
       </div>

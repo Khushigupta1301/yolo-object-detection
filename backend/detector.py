@@ -23,8 +23,16 @@ from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
-from backend.config import BEST_ONNX, BEST_WEIGHTS, MODEL_METADATA_PATH, OUTPUTS_DIR
+from backend.config import BEST_ONNX, BEST_WEIGHTS, MODEL_METADATA_PATH, OUTPUTS_DIR, PRETRAINED_ONNX
 from ml.classes import CLASS_COLORS_BGR, CLASS_COLORS_HEX, CLASS_NAMES, COCO_NAME_TO_CLASS_ID
+
+# Exact verified mapping: Ultralytics COCO 80-class index -> project class ID (0..24)
+# Derived directly from official yolo11n.pt model.names (no PyTorch import needed at runtime).
+COCO80_TO_PROJECT_ID: Dict[int, int] = {
+    0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9,
+    11: 10, 14: 11, 15: 12, 16: 13, 17: 14, 18: 15, 19: 16,
+    24: 24, 25: 23, 39: 17, 56: 18, 57: 19, 63: 20, 67: 21, 73: 22,
+}
 
 
 def _find_ffmpeg() -> Optional[str]:
@@ -92,12 +100,17 @@ class YOLODetectorService:
         self.try_load_custom()
 
     @staticmethod
+    def _is_onnx_env() -> bool:
+        return os.getenv("USE_ONNX", "0").strip().lower() in {"1", "true", "yes"}
+
+    @staticmethod
     def _letterbox(frame: np.ndarray, size: int = 320) -> Tuple[np.ndarray, float, float, float]:
         """Resize keeping aspect ratio and pad to square `size x size` for YOLO ONNX."""
         h, w = frame.shape[:2]
         scale = min(size / float(w), size / float(h))
         nw, nh = int(round(w * scale)), int(round(h * scale))
-        resized = cv2.resize(frame, (nw, nh), interpolation=cv2.INTER_LINEAR)
+        interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
+        resized = cv2.resize(frame, (nw, nh), interpolation=interp)
         pad_w = (size - nw) / 2.0
         pad_h = (size - nh) / 2.0
         top, bottom = int(round(pad_h - 0.1)), int(round(pad_h + 0.1))
@@ -274,31 +287,67 @@ class YOLODetectorService:
             self.model_mode = "not_trained"
             return False
 
+    def _try_load_pretrained_onnx(self) -> bool:
+        """Load 640px official pretrained yolo11n_coco_640.onnx filtered strictly to the 25 project classes."""
+        if not PRETRAINED_ONNX.exists():
+            return False
+        import onnxruntime as ort
+
+        sess_opts = ort.SessionOptions()
+        sess_opts.intra_op_num_threads = 1
+        sess_opts.inter_op_num_threads = 1
+        session = ort.InferenceSession(str(PRETRAINED_ONNX), sess_options=sess_opts, providers=["CPUExecutionProvider"])
+        inp = session.get_inputs()[0]
+        self._onnx_input_name = inp.name
+        shape = inp.shape
+        self._onnx_imgsz = int(shape[2]) if len(shape) == 4 and isinstance(shape[2], int) and shape[2] > 0 else 640
+
+        self.model = session
+        self.model_framework = "onnx_yolo"
+        self.model_mode = "pretrained_preview"
+        self.device_label = "CPU (ONNX Runtime)"
+        self.model_name = "yolo11n_coco_640.onnx (High-Accuracy 640px — 25-class filter)"
+        self.active_weights = "yolo11n_coco_640.onnx"
+        self.class_id_remap = dict(COCO80_TO_PROJECT_ID)
+        self._load_error = None
+        return True
+
     def load_pretrained_preview(self, checkpoint: str = "yolo11n.pt") -> dict:
         """Explicitly load official pretrained COCO weights filtered to the 25 project classes."""
         allowed = {"yolo11n.pt", "yolo11s.pt", "yolov8n.pt", "yolov8s.pt"}
         if checkpoint not in allowed:
             raise ValueError(f"Unsupported preview checkpoint. Choose from: {sorted(allowed)}")
 
-        from ultralytics import YOLO
-        self.device_label = self._detect_device()
-        model = YOLO(checkpoint)
+        # In ONNX-only deployments (Render Free 512 MB), or when fast 640px ONNX is preferred
+        if self._is_onnx_env() and PRETRAINED_ONNX.exists():
+            self._try_load_pretrained_onnx()
+            return self.get_status()
 
-        # Dynamically map Ultralytics COCO 80-class indices -> project 0..24 class IDs
-        remap: Dict[int, int] = {}
-        for raw_idx, raw_name in model.names.items():
-            lower_name = str(raw_name).strip().lower()
-            if lower_name in COCO_NAME_TO_CLASS_ID:
-                remap[int(raw_idx)] = COCO_NAME_TO_CLASS_ID[lower_name]
+        try:
+            from ultralytics import YOLO
+            self.device_label = self._detect_device()
+            model = YOLO(checkpoint)
 
-        self.model = model
-        self.model_framework = "ultralytics"
-        self.model_mode = "pretrained_preview"
-        self.model_name = f"{checkpoint} (Pretrained COCO Preview — 25-class filter)"
-        self.active_weights = checkpoint
-        self.class_id_remap = remap
-        self._load_error = None
-        return self.get_status()
+            # Dynamically map Ultralytics COCO 80-class indices -> project 0..24 class IDs
+            remap: Dict[int, int] = {}
+            for raw_idx, raw_name in model.names.items():
+                lower_name = str(raw_name).strip().lower()
+                if lower_name in COCO_NAME_TO_CLASS_ID:
+                    remap[int(raw_idx)] = COCO_NAME_TO_CLASS_ID[lower_name]
+
+            self.model = model
+            self.model_framework = "ultralytics"
+            self.model_mode = "pretrained_preview"
+            self.model_name = f"{checkpoint} (High-Accuracy 640px — 25-class filter)"
+            self.active_weights = checkpoint
+            self.class_id_remap = remap
+            self._load_error = None
+            return self.get_status()
+        except Exception:
+            if PRETRAINED_ONNX.exists():
+                self._try_load_pretrained_onnx()
+                return self.get_status()
+            raise
 
     def load_yolo_world(
         self, checkpoint: str = "yolov8s-worldv2.pt", classes: Optional[List[str]] = None
@@ -365,6 +414,8 @@ class YOLODetectorService:
             "device": self.device_label,
             "num_classes": active_count,
             "custom_classes": self.custom_vocab,
+            "onnx_only": self._is_onnx_env(),
+            "preview_onnx_available": PRETRAINED_ONNX.exists(),
             "load_error": self._load_error,
             "metadata": self.custom_metadata,
         }
@@ -466,8 +517,17 @@ class YOLODetectorService:
                 preds = preds.T  # -> (num_preds, 4 + nc)
             boxes_xywh = preds[:, :4]
             class_scores = preds[:, 4:]
-            cls_ids = np.argmax(class_scores, axis=1)
-            scores = class_scores[np.arange(len(preds)), cls_ids]
+            if self.class_id_remap is not None:
+                # Filter to the exact 25 project classes inside the 80-class COCO output BEFORE NMS
+                valid_raw_ids = np.array(sorted(self.class_id_remap.keys()), dtype=np.int32)
+                sub_scores = class_scores[:, valid_raw_ids]
+                sub_best = np.argmax(sub_scores, axis=1)
+                scores = sub_scores[np.arange(len(preds)), sub_best]
+                raw_ids = valid_raw_ids[sub_best]
+                cls_ids = np.array([self.class_id_remap[int(r)] for r in raw_ids], dtype=np.int32)
+            else:
+                cls_ids = np.argmax(class_scores, axis=1)
+                scores = class_scores[np.arange(len(preds)), cls_ids]
             mask = scores >= conf
             if not np.any(mask):
                 return [], {}

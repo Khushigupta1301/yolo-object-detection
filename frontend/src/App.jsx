@@ -191,6 +191,9 @@ export default function App() {
             <WebcamDetectPage
               modelStatus={modelStatus}
               onModelReady={refreshModelStatus}
+              onLoadPreview={handleLoadPreview}
+              onReloadCustom={handleReloadCustom}
+              busy={modelBusy}
             />
           )}
           {activePage === 'performance' && <PerformancePage />}

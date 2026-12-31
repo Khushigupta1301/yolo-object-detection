@@ -104,26 +104,28 @@ export default function ModelInfoPage({
         )}
       </div>
 
-      <div className="card">
-        <div className="card-header">
-          <h3 className="card-title">
-            <Sparkles size={18} color="#7c3aed" /> YOLO-World (Open-Vocabulary — No Training Needed)
-          </h3>
-          <button
-            className="btn btn-primary btn-sm"
-            disabled={busy}
-            onClick={() => onLoadWorld && onLoadWorld('yolov8s-worldv2.pt')}
-          >
-            <Sparkles size={14} /> {busy ? 'Loading...' : 'Load YOLO-World'}
-          </button>
+      {!modelStatus?.onnx_only && (
+        <div className="card">
+          <div className="card-header">
+            <h3 className="card-title">
+              <Sparkles size={18} color="#7c3aed" /> YOLO-World (Open-Vocabulary — No Training Needed)
+            </h3>
+            <button
+              className="btn btn-primary btn-sm"
+              disabled={busy}
+              onClick={() => onLoadWorld && onLoadWorld('yolov8s-worldv2.pt')}
+            >
+              <Sparkles size={14} /> {busy ? 'Loading...' : 'Load YOLO-World'}
+            </button>
+          </div>
+          <p className="card-desc">
+            Standard COCO 2017 models cannot recognize objects like <strong>Helicopter</strong>,{' '}
+            <strong>Aircraft</strong>, <strong>Drone</strong>, or <strong>Pen</strong>. YOLO-World
+            lets you detect those and any custom comma-separated category name immediately in Image,
+            Video, and Live Webcam detection.
+          </p>
         </div>
-        <p className="card-desc">
-          Standard COCO 2017 models cannot recognize objects like <strong>Helicopter</strong>,{' '}
-          <strong>Aircraft</strong>, <strong>Drone</strong>, or <strong>Pen</strong>. YOLO-World
-          lets you detect those and any custom comma-separated category name immediately in Image,
-          Video, and Live Webcam detection.
-        </p>
-      </div>
+      )}
 
       <div className="card">
         <div className="card-header">
